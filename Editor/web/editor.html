@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<style>
+html,body,#container{
+width:100%;
+height:100%;
+margin:0;
+padding:0;
+overflow:hidden;
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.44.0/min/vs/loader.js"></script>
+
+</head>
+
+<body>
+
+<div id="container"></div>
+
+<script>
+
+require.config({
+paths:{vs:'https://cdn.jsdelivr.net/npm/monaco-editor@0.44.0/min/vs'}
+});
+
+require(['vs/editor/editor.main'],function(){
+
+window.editor = monaco.editor.create(
+document.getElementById('container'),
+{
+
+value:'// AIStudio Monaco Editor Ready',
+language:'csharp',
+theme:'vs-dark',
+automaticLayout:true
+
+});
+
+});
+
+</script>
+
+<script src="ai_bridge.js"></script></body>
+</html>
